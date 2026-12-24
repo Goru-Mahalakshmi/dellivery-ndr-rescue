@@ -1,0 +1,79 @@
+{
+  "default": {
+    "display_name": "Dellivery Partner",
+    "tone": "polite",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "our support desk at support@dellivery.example"
+  },
+  "Wakefit": {
+    "display_name": "Wakefit",
+    "tone": "warm",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Wakefit Desk (support@dellivery.example)"
+  },
+  "Plum": {
+    "display_name": "Plum",
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Plum Support (support@dellivery.example)"
+  },
+  "boAt": {
+    "display_name": "boAt",
+    "tone": "crisp",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "boAt Care (support@dellivery.example)"
+  },
+  "Sugar Cosmetics": {
+    "display_name": "Sugar Cosmetics",
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Sugar Care (support@dellivery.example)"
+  },
+  "Mamaearth": {
+    "display_name": "Mamaearth",
+    "tone": "warm",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Mamaearth Care (support@dellivery.example)"
+  },
+  "Bewakoof": {
+    "display_name": "Bewakoof",
+    "tone": "casual",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Bewakoof Support (support@dellivery.example)"
+  },
+  "Lenskart Lite": {
+    "display_name": "Lenskart Lite",
+    "tone": "polite",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Lenskart Support (support@dellivery.example)"
+  },
+  "Bombay Shaving Co": {
+    "display_name": "Bombay Shaving Co",
+    "tone": "crisp",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "BSC Care (support@dellivery.example)"
+  },
+  "Snitch": {
+    "display_name": "Snitch",
+    "tone": "casual",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "Snitch Care (support@dellivery.example)"
+  },
+  "The Souled Store": {
+    "display_name": "The Souled Store",
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "support_contact": "TSS Support (support@dellivery.example)"
+  }
+}
