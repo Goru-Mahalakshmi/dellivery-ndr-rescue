@@ -109,3 +109,45 @@ def test_4xx_raises_without_retry():
         client.check_pincode("key-1", "999999")
     assert exc.value.status_code == 404
     assert session.request.call_count == 1
+
+def test_write_reuses_idempotency_key_after_lost_response():
+    """A timeout after server processing must retry with the same key."""
+    session = MagicMock()
+
+    received_keys = []
+
+    def simulate_tms(*args, **kwargs):
+        key = kwargs["headers"]["Idempotency-Key"]
+        received_keys.append(key)
+
+        if len(received_keys) == 1:
+            # Simulate server processing followed by a lost response.
+            raise requests.Timeout("response lost")
+
+        return _resp(200, {"ok": True, "already_processed": True})
+
+    session.request.side_effect = simulate_tms
+
+    sleeps = []
+    client = TMSClient(
+        "https://example.com",
+        max_retries=1,
+        backoff_base=0.1,
+        session=session,
+        sleeper=sleeps.append,
+    )
+
+    result = client.schedule_reattempt(
+        "key-1",
+        "AWB123",
+        "2026-12-26",
+        "morning",
+        "retry test",
+    )
+
+    assert result["response"]["ok"] is True
+    assert len(received_keys) == 2
+    assert received_keys[0] == received_keys[1]
+    assert result["idempotency_key"] == received_keys[0]
+    assert sleeps == [0.1]
+
