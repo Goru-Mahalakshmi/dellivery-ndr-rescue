@@ -270,12 +270,24 @@ def fallback_classify(
     # 8. RTO / refusal / cancel
     rto_markers = (
         "never ordered", "didn't order", "did not order",
-        "cancel it", "cancel karo", "cancel order", "return it",
-        "don't want", "do not want", "not ordered", "wapas le jao",
-        "nahi chahiye", "maine order hi nahi kiya", "नहीं चाहिए",
-        "वापस ले जाइए", "रद्द कीजिए", "ऑर्डर नहीं किया",
-        "ஆர்டர் செய்யவில்லை", "ரத்து செய்யுங்கள்", "வேண்டாம்",
-        "திருப்பி அனுப்புங்கள்",
+        "cancel it", "cancel karo", "cancel order",
+        "cancel my order", "please cancel my order",
+        "return it", "don't want", "do not want",
+        "not ordered", "wapas le jao",
+        "nahi chahiye", "maine order hi nahi kiya",
+
+        # Hindi
+        "\u0928\u0939\u0940\u0902 \u091a\u093e\u0939\u093f\u090f",
+        "\u0935\u093e\u092a\u0938 \u0932\u0947 \u091c\u093e\u0913",
+        "\u0930\u0926\u094d\u0926 \u0915\u0940\u091c\u093f\u090f",
+        "\u0911\u0930\u094d\u0921\u0930 \u0930\u0926\u094d\u0926 \u0915\u0930\u0928\u093e \u0939\u0948",
+        "\u0911\u0930\u094d\u0921\u0930 \u0930\u0926\u094d\u0926",
+
+        # Tamil (preserve existing markers)
+        "\u0b86\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bb5\u0bbf\u0bb2\u0bcd\u0bb2\u0bc8",
+        "\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd",
+        "\u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd",
+        "\u0ba4\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bbf \u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd",
     )
 
     if any(marker in lower for marker in rto_markers):
