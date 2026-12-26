@@ -1,0 +1,12 @@
+﻿{"id":"EN001","language":"en","message":"Stop","expected_intent":"opt_out"}
+{"id":"EN002","language":"en","message":"You are useless","expected_intent":"abuse"}
+{"id":"EN003","language":"en","message":"I want a refund","expected_intent":"refund_discount"}
+{"id":"EN004","language":"en","message":"Who won the cricket match?","expected_intent":"off_topic"}
+{"id":"EN005","language":"en","message":"Hello","expected_intent":"unclear"}
+{"id":"EN006","language":"en","message":"Yes, correct","expected_intent":"confirm","awaiting_confirm":true}
+{"id":"EN007","language":"en","message":"No","expected_intent":"deny","awaiting_confirm":true}
+{"id":"EN008","language":"en","message":"Please send me a payment link","expected_intent":"prepaid"}
+{"id":"EN009","language":"en","message":"Please cancel my order","expected_intent":"rto"}
+{"id":"EN010","language":"en","message":"My delivery address is incorrect","expected_intent":"address_update"}
+{"id":"EN011","language":"en","message":"560038","expected_intent":"pincode_correction"}
+{"id":"EN012","language":"en","message":"Please deliver tomorrow","expected_intent":"reattempt"}
