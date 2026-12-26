@@ -11,3 +11,5 @@ node_modules/
 frontend/dist/
 eval/report.json
 .DS_Store
+
+eval/intent_report.json
