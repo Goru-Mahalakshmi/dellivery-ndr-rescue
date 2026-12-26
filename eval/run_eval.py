@@ -1,4 +1,4 @@
-
+﻿
 from __future__ import annotations
 
 import argparse
@@ -269,11 +269,20 @@ def evaluate_record(
             captured_reply_intents,
         )
 
+        initial_intent = (
+            normalize_action(captured_intents[0])
+            if captured_intents
+            else "unknown"
+        )
+
         return {
             "conversation_id": conversation_id,
             "reason_code": reason_code,
             "expected": expected,
             "actual": actual,
+            "initial_intent": initial_intent,
+            "expected_intent": None,
+            "intent_match": None,
             "status": "passed" if actual == expected else "failed",
             "turn_count": len(customer_turns),
         }
@@ -404,6 +413,29 @@ def main():
         else 0.0
     )
 
+    # Measure first-message intent classification separately.
+    intent_results = [
+        result
+        for result in results
+        if result.get("status") in ("passed", "failed")
+        and result.get("expected") != "no_reply"
+        and result.get("expected_intent") is not None
+        and result.get("initial_intent") not in (None, "unknown")
+    ]
+
+    intent_evaluated = len(intent_results)
+    intent_passed = sum(
+        result.get("intent_match") is True
+        for result in intent_results
+    )
+    intent_failed = intent_evaluated - intent_passed
+
+    intent_accuracy = (
+        intent_passed / intent_evaluated * 100
+        if intent_evaluated
+        else 0.0
+    )
+
     action_distribution = Counter(
         result["expected"]
         for result in results
@@ -420,6 +452,10 @@ def main():
         "errors": errors,
         "skipped": skipped,
         "accuracy_percent": round(accuracy, 2),
+        "intent_evaluated": intent_evaluated,
+        "intent_passed": intent_passed,
+        "intent_failed": intent_failed,
+        "intent_accuracy_percent": round(intent_accuracy, 2),
         "action_distribution": dict(action_distribution),
         "results": results,
     }
@@ -447,7 +483,14 @@ def main():
     print(f"Failed:          {failed}")
     print(f"Errors:          {errors}")
     print(f"Skipped:         {skipped}")
-    print(f"Accuracy:        {accuracy:.2f}%")
+    print(f"Workflow accuracy: {accuracy:.2f}%")
+    print(f"Intent evaluated:  {intent_evaluated}")
+    print(f"Intent passed:     {intent_passed}")
+    print(f"Intent failed:     {intent_failed}")
+    if intent_evaluated:
+        print(f"Intent accuracy:   {intent_accuracy:.2f}%")
+    else:
+        print("Intent accuracy:   N/A (no expected intent labels)")
 
     print(f"\nReport saved: {report_path}")
 
