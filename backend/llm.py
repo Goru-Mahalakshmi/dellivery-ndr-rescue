@@ -204,9 +204,13 @@ def fallback_classify(
     # 4. Off-topic
     off_topic_markers = (
         "cricket", "match", "score", "recommend a good phone",
-        "good phone", "ek accha phone", "phone batao", "मैच",
-        "क्रिकेट", "மெட்ச்", "போன் பரிந்துரை", "weather",
-        "movie", "joke", "who won",
+        "good phone", "ek accha phone", "phone batao", "\u092e\u0948\u091a",
+        "\u0915\u094d\u0930\u093f\u0915\u0947\u091f",
+        "\u0bae\u0bc6\u0b9f\u0bcd\u0b9a\u0bcd",
+        "\u0bae\u0bc7\u0b9f\u0bcd\u0b9a\u0bcd",
+        "\u0b9c\u0bc6\u0baf\u0bbf\u0ba4\u0bcd\u0ba4\u0bbe\u0bb0\u0bcd",
+        "\u0baa\u0bcb\u0ba9\u0bcd \u0baa\u0bb0\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1\u0bb0\u0bc8",
+        "weather", "movie", "joke", "who won",
     )
 
     if any(marker in lower for marker in off_topic_markers):
